@@ -53,6 +53,8 @@ struct ProcGroup: Identifiable {
     let iconPath: String?
     let symbol: String
     let procs: [ProcInfo]
+    /// The whole row was set to Low and is kept low; single processes in it cannot go Normal.
+    var isRememberedLow = false
 
     var cpuPercent: Double { procs.reduce(0) { $0 + $1.cpuPercent } }
     var memoryBytes: UInt64 { procs.reduce(0) { $0 + $1.memoryBytes } }

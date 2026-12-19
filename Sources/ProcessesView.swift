@@ -156,6 +156,7 @@ struct ProcessesView: View {
             disclosure: group.procs.count > 1 ? ui.expanded.contains(group.id) : nil,
             icon: group.iconPath.map { .app($0) } ?? .symbol(group.symbol),
             isLow: group.isLowPriority,
+            normalLocked: false,
             cpu: group.cpuPercent, memory: group.memoryBytes,
             disk: group.diskBytesPerSec, diskKnown: true,
             isSelected: ui.selection == key,
@@ -178,6 +179,7 @@ struct ProcessesView: View {
             disclosure: nil,
             icon: nil,
             isLow: proc.nice > 0,
+            normalLocked: group.isRememberedLow,
             cpu: proc.cpuPercent, memory: proc.memoryBytes,
             disk: proc.diskBytesPerSec ?? 0, diskKnown: proc.diskBytesPerSec != nil,
             isSelected: ui.selection == key,
@@ -383,6 +385,9 @@ private struct ProcessRow: View {
     let disclosure: Bool?
     let icon: RowIcon?
     let isLow: Bool
+    /// Inside a row kept at Low: the row would set this process low again, so only the whole
+    /// row can go back to Normal.
+    let normalLocked: Bool
     let cpu: Double
     let memory: UInt64
     let disk: Double
@@ -441,7 +446,12 @@ private struct ProcessRow: View {
             Menu("Set priority") {
                 Button(isLow ? "✓ Low — uses spare CPU, gives way to other apps"
                              : "Low — uses spare CPU, gives way to other apps") { onPriority(true) }
-                Button(isLow ? "Normal" : "✓ Normal") { onPriority(false) }
+                if normalLocked {
+                    Button("Normal — set the whole row to Normal") {}
+                        .disabled(true)
+                } else {
+                    Button(isLow ? "Normal" : "✓ Normal") { onPriority(false) }
+                }
             }
             Divider()
             Button("End task…", action: onEnd)

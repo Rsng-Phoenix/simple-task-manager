@@ -115,7 +115,8 @@ row, after a confirmation that lists them.
   app needs the CPU. A green turtle marks low rows.
 - A row set to Low is remembered (also after a restart): new processes that join it, such as new
   test workers, are set low on the next refresh.
-- **Normal** puts them back to nice 0 and forgets the row.
+- **Normal** puts them back to nice 0 and forgets the row. Inside a row kept at Low, Normal is
+  greyed out on single processes (the row would set them low again); set the whole row instead.
 - Priority shares CPU, not memory. For memory, run fewer workers (e.g. `npx jest --maxWorkers=3`).
 - Without the app: `taskpolicy -c utility <command>` starts a command at low priority.
 

@@ -214,8 +214,11 @@ final class Monitor: ObservableObject {
         lastDiskBytes = diskBytes
         paths.keepOnly(Set(rows.map(\.pid)))
 
-        let groups = grouper.group(procs, apps: apps)
+        var groups = grouper.group(procs, apps: apps)
         keepRememberedGroupsLow(groups)
+        for index in groups.indices where lowPriorityGroups.contains(groups[index].id) {
+            groups[index].isRememberedLow = true
+        }
 
         var system = systemReader.sample()
         system.processCount = procs.count
