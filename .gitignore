@@ -1,0 +1,7 @@
+# Build output (./build.sh recreates it)
+build/
+
+# Your own process-name rules stay on your Mac
+Resources/labels.local.json
+
+.DS_Store

@@ -1,0 +1,29 @@
+{
+  "_about": "Friendly names for processes. The first matching rule wins. 'name' = exact process name. 'contains' = text inside the program path or command line (case ignored). 'part' = label of that process inside its group. 'adoptChildren' = programs it starts join its group. 'section' = apps | background | system. 'symbol' = SF Symbol icon. 'note' = shown when you hover the name. Put your own rules in labels.local.json (same format, checked first, never committed). After editing, run ./build.sh --install.",
+  "rules": [
+    { "name": "kernel_task", "group": "macOS kernel", "part": "kernel_task", "section": "system", "symbol": "cpu",
+      "note": "The core of macOS. Its CPU goes up when memory is full (the Mac is swapping to disk) or the Mac is hot." },
+    { "name": "WindowServer", "group": "WindowServer (draws the screen)", "section": "system", "symbol": "display",
+      "note": "Draws every window on screen. Many windows, animations or external displays raise it." },
+
+    { "contains": "/.cache/mongodb-binaries/", "group": "Jest tests", "part": "Test database (in-memory MongoDB)", "symbol": "checklist",
+      "note": "A test run (npm test / jest). It stops by itself when the tests finish." },
+    { "contains": "mongodb-memory-server", "group": "Jest tests", "part": "Test database cleaner", "symbol": "checklist" },
+    { "contains": "jest-worker", "group": "Jest tests", "part": "Test worker", "symbol": "checklist" },
+    { "contains": "/.bin/jest", "group": "Jest tests", "part": "Test runner", "symbol": "checklist", "adoptChildren": true },
+
+    { "contains": "/playwright/", "group": "Playwright tests", "part": "Browser test", "symbol": "checklist", "adoptChildren": true },
+
+    { "contains": "react-scripts", "group": "React dev server", "part": "Dev server", "symbol": "globe",
+      "note": "A React development server (react-scripts)." },
+    { "contains": "nodemon", "group": "Node server (dev)", "part": "Auto-restart watcher (nodemon)", "symbol": "server.rack", "adoptChildren": true,
+      "note": "A Node server in development. nodemon restarts it when the code changes." },
+
+    { "contains": "qemu-system", "group": "Android emulator", "part": "Emulator (virtual phone)", "symbol": "iphone",
+      "note": "The Android phone emulator. Close its window when you are not testing an app." },
+    { "contains": "/android/sdk/", "group": "Android emulator", "symbol": "iphone" },
+
+    { "contains": "mongodb-community", "group": "MongoDB (local database)", "part": "mongod", "symbol": "cylinder",
+      "note": "A local MongoDB server (installed with Homebrew)." }
+  ]
+}
