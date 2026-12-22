@@ -1,6 +1,7 @@
 # Simple Task Manager (Mac)
 
-A small Mac app in the style of the Windows Task Manager, because Activity Monitor is hard to read:
+**See which app is slowing your Mac down.** A small Mac app in the style of the Windows Task Manager:
+one row per app instead of a long list of processes, and the busy ones turn orange.
 
 - **Processes tab:** one row per app or job, CPU / Memory / Disk columns shaded yellow → orange by
   how busy they are, End task, and low priority per row (right-click).
