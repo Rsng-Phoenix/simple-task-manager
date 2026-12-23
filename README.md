@@ -3,6 +3,10 @@
 **See which app is slowing your Mac down.** A small Mac app in the style of the Windows Task Manager:
 one row per app instead of a long list of processes, and the busy ones turn orange.
 
+https://github.com/user-attachments/assets/d26fc79c-683e-490c-aed5-6b68cb998ddb
+
+*Animated demo with sample data. Turn the sound on for the voiceover.*
+
 - **Processes tab:** one row per app or job, CPU / Memory / Disk columns shaded yellow → orange by
   how busy they are, End task, and low priority per row (right-click).
 - **Performance tab:** graphs for CPU, memory, disk and temperature (chip, battery, SSD).
